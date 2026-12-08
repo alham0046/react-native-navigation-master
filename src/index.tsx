@@ -16,11 +16,9 @@ export type {
 export { default as FocusableItem } from './FocusableView';
 export type { FocusableViewProps } from './FocusableView';
 
-export {
-  useIsItemFocused,
-  useItemFocusSharedValue,
-  focusStore,
-} from './focusStore';
+export { useIsItemFocused, focusStore } from './focusStore';
+
+export { useFocusState } from './useFocusState';
 
 export {
   remote,

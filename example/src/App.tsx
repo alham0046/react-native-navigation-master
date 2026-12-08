@@ -9,7 +9,7 @@ import {
 } from 'react-native-navigation-master';
 
 function TestButton({ id, label }: { id: string; label: string }) {
-  const { isFocused, isSectionRemembered } = useIsItemFocused(id);
+  const focusState = useIsItemFocused();
   // console.log('state', isFocused, isSectionRemembered)
   return (
     <FocusableItem
@@ -23,8 +23,8 @@ function TestButton({ id, label }: { id: string; label: string }) {
       // onFocus={() => console.log("focused:", id)}
       style={[
         styles.box,
-        isFocused && styles.focused,
-        !isFocused && isSectionRemembered && styles.remembered,
+        focusState === 1 && styles.focused,
+        focusState === 2 && styles.remembered,
       ]}
     >
       <Text style={styles.text}>{label}</Text>
