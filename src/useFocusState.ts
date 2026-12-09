@@ -14,3 +14,9 @@ export function useFocusState(): { value: FocusStateValue } | null {
 
   return focusStore.getOrCreateSharedState(routeId, sectionId, itemId);
 }
+
+export const useItemKey = () => {
+  const { routeId, sectionId } = useSectionContext();
+  const itemId = useItemId();
+  return `${routeId}:${sectionId}:${itemId}`;
+};

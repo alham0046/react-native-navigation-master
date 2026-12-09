@@ -23,6 +23,8 @@ type CallbackRef = {
     onLongPress?: () => void;
     onFocus?: () => void;
     onBlur?: () => void;
+    onNativeFocus?: () => void;
+    onNativeBlur?: () => void;
   };
 };
 
@@ -115,7 +117,10 @@ class FocusStore {
 
     // Fire imperative onBlur / onFocus callbacks without re-rendering
     if (prevKey && prevKey !== nextKey) {
-      this.itemCallbacks.get(prevKey)?.current.onBlur?.();
+      // this.itemCallbacks.get(prevKey)?.current.onBlur?.();
+      const prevCallbacks = this.itemCallbacks.get(prevKey)?.current;
+      prevCallbacks?.onBlur?.();
+      prevCallbacks?.onNativeBlur?.();
       const sv = this.sharedStates.get(prevKey);
       this.itemListeners.get(prevKey)?.forEach((fn) => fn());
       if (sv) {
@@ -127,6 +132,7 @@ class FocusStore {
       const nextCallbacks = this.itemCallbacks.get(nextKey);
       if (nextCallbacks) {
         nextCallbacks.current.onFocus?.();
+        nextCallbacks.current.onNativeFocus?.();
         this.itemListeners.get(nextKey)?.forEach((fn) => fn());
         const sv = this.sharedStates.get(nextKey);
         if (sv) sv.value = 1;
@@ -185,6 +191,7 @@ class FocusStore {
     if (this.pendingInitialFocusKey === key) {
       this.pendingInitialFocusKey = null;
       ref.current.onFocus?.();
+      ref.current.onNativeFocus?.();
       this.itemListeners.get(key)?.forEach((fn) => fn());
       const sv = this.sharedStates.get(key);
       if (sv) sv.value = 1;
@@ -227,6 +234,37 @@ class FocusStore {
       this.sharedStates.set(key, sv);
     }
     return sv;
+  }
+
+  addItemEventListener(
+    key: string,
+    event: 'focus' | 'blur',
+    listener: () => void
+  ): () => void {
+    const ref = this.itemCallbacks.get(key);
+    if (!ref) return () => {};
+
+    if (event === 'focus') {
+      ref.current.onNativeFocus = listener;
+      if (
+        `${this.activeRouteId}:${this.activeSectionId}:${this.activeItemId}` ===
+        key
+      ) {
+        listener();
+      }
+      return () => {
+        if (ref.current.onNativeFocus === listener) {
+          ref.current.onNativeFocus = undefined;
+        }
+      };
+    } else {
+      ref.current.onNativeBlur = listener;
+      return () => {
+        if (ref.current.onNativeBlur === listener) {
+          ref.current.onNativeBlur = undefined;
+        }
+      };
+    }
   }
 
   subscribeItem(key: string, fn: () => void) {
@@ -316,6 +354,11 @@ export const FocusManager = {
   setNextSection: (nextElement: NextElement) => {
     NavigationMaster.setNextSection(nextElement);
   },
+  addEventListener: (
+    key: string,
+    event: 'focus' | 'blur',
+    listener: () => void
+  ) => focusStore.addItemEventListener(key, event, listener),
 };
 
 /**
