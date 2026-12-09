@@ -3,7 +3,7 @@ import { DeviceEventEmitter } from 'react-native';
 import { useCallback, useSyncExternalStore } from 'react';
 import { createSharedValue, hasReanimated } from './reanimatedBridge';
 import { useSectionContext } from './RootNavigation';
-import { NavigationMaster } from './NativeNavigationMaster';
+import { NavigationMaster, type NextElement } from './NativeNavigationMaster';
 import { remoteControlManager } from './remote/RemoteControlManager';
 import { useItemId } from './FocusableView';
 export type FocusStateValue = 0 | 1 | 2;
@@ -298,12 +298,13 @@ export function useIsItemFocused() {
   return useSyncExternalStore(subscribe, () =>
     focusStore.getItemState(routeId, sectionId, itemId)
   );
-
-  // return {
-  //   isFocused: (mask & 1) === 1,
-  //   isSectionRemembered: (mask & 2) === 2,
-  // };
 }
+
+export const FocusManager = {
+  setNextSection: (nextElement: NextElement) => {
+    NavigationMaster.setNextSection(nextElement);
+  },
+};
 
 /**
  * 2. Optional Reanimated SharedValue hook (0 React re-renders on focus change!)

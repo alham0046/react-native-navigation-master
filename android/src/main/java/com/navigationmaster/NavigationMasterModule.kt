@@ -111,6 +111,18 @@ class NavigationMasterModule(reactContext: ReactApplicationContext) :
         focusEngine.focusSection(routeId, targetSectionId)
     }
 
+    // @ReactMethod
+    // fun setNextSection(leftElement: String?, rightElement: String?, upElement: String?, downElement: String?) {
+    //     focusEngine.setNextSection(leftElement, rightElement, upElement, downElement) // focusEngine.setNextSection(routeId, sectionId, itemId)
+    // }
+
+    @ReactMethod
+    fun setNextSection(nextElement: ReadableMap) {
+        UiThreadUtil.runOnUiThread {
+            focusEngine.setNextSection(nextElement)
+        }
+    }
+
     @ReactMethod
     fun suppressAction(actionMask: Int) = keyEngine.suppressAction(actionMask)
 

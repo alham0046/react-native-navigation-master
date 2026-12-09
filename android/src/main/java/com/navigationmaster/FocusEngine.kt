@@ -223,6 +223,25 @@ class FocusEngine private constructor() {
         onNativeItemFocused(routeId, targetSectionId, targetItemId)
     }
 
+    fun setNextSection(nextElement: ReadableMap) {
+        val route = getCurrentRoute() ?: return
+        val activeSectionId = route.activeSectionId ?: return
+        val section = route.sections[activeSectionId] ?: return
+
+        if (nextElement.hasKey("nextLeft")) {
+            section.nextLeft = if (nextElement.isNull("nextLeft")) null else nextElement.getString("nextLeft")
+        }
+        if (nextElement.hasKey("nextRight")) {
+            section.nextRight = if (nextElement.isNull("nextRight")) null else nextElement.getString("nextRight")
+        }
+        if (nextElement.hasKey("nextUp")) {
+            section.nextUp = if (nextElement.isNull("nextUp")) null else nextElement.getString("nextUp")
+        }
+        if (nextElement.hasKey("nextDown")) {
+            section.nextDown = if (nextElement.isNull("nextDown")) null else nextElement.getString("nextDown")
+        }
+    }
+
     fun focusItem(
         routeId: String,
         sectionId: String,

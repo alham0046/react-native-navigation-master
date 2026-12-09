@@ -9,6 +9,13 @@
 import { NativeModules } from 'react-native';
 import type { KeyAction } from './remote/SupportedKeys';
 
+export type NextElement = {
+  nextLeft?: string | null;
+  nextRight?: string | null;
+  nextUp?: string | null;
+  nextDown?: string | null;
+};
+
 export interface NavigationMasterSpec {
   pushRoute(
     routeId: string,
@@ -35,6 +42,7 @@ export interface NavigationMasterSpec {
   ): void;
   setFocus(routeId: string, sectionId: string, itemId: string): void;
   focusSection(routeId: string, targetSectionId: string): void;
+  setNextSection(nextElement: NextElement): void;
   goBack(): void;
   suppressAction(actionMask: KeyAction): void;
   suppressKeyAction(keyCode: number, actionMask: number): void;
