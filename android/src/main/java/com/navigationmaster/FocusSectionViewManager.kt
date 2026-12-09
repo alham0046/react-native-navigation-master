@@ -3,6 +3,7 @@ package com.navigationmaster
 import com.facebook.react.uimanager.ThemedReactContext
 import com.facebook.react.uimanager.ViewGroupManager
 import com.facebook.react.uimanager.annotations.ReactProp
+import android.util.Log
 
 class FocusSectionViewManager : ViewGroupManager<FocusSectionView>() {
 
@@ -17,9 +18,16 @@ class FocusSectionViewManager : ViewGroupManager<FocusSectionView>() {
         view.sectionId = name
     }
 
-    @ReactProp(name = "initialFocus")
-    fun setInitialFocus(view: FocusSectionView, initialFocus: String?) {
-        view.initialFocusId = initialFocus
+    @ReactProp(name = "initialActive")
+    fun setInitialActive(view: FocusSectionView, initialActive: Boolean?) {
+        // Log.d("Section", "setInitialActive: initialActive=$initialActive")
+        view.initialActive = initialActive ?: false
+        // view.updateActiveSection(initialActive ?: false)
+    }
+
+    @ReactProp(name = "initialFocusItemId")
+    fun setInitialFocus(view: FocusSectionView, initialFocusItemId: String?) {
+        view.initialFocusItemId = initialFocusItemId
     }
 
     @ReactProp(name = "leftElement")
@@ -46,6 +54,9 @@ class FocusSectionViewManager : ViewGroupManager<FocusSectionView>() {
         super.onAfterUpdateTransaction(view)
         if (!view.isRegistered) {
             view.syncSection()
+            if (view.initialActive) {
+                view.updateActiveSection(true)
+            }
         }
     }
 }

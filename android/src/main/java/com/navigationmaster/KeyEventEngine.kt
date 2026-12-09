@@ -83,7 +83,7 @@ class KeyEventEngine private constructor() {
         allowSystemBack = true
         val activity = reactContext?.currentActivity ?: return
         activity.runOnUiThread {
-            Log.d("backKey", "goBackOnce01: emitBackFromSystem()")
+            // Log.d("backKey", "goBackOnce01: emitBackFromSystem()")
             activity.onBackPressed()
         }
     }
@@ -179,7 +179,7 @@ class KeyEventEngine private constructor() {
         val repeatCount = event.repeatCount
 
         if (keyCode == KeyEvent.KEYCODE_BACK) {
-            Log.d("backKey", "processKeyEvent: BACK event=$event")
+            // Log.d("backKey", "processKeyEvent: BACK event=$event")
             return KeyBitAction.NONE
         }
 

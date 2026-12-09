@@ -27,7 +27,7 @@ class SectionNode(
 class RouteNode(
     val routeId: String,
     val routeViewRef: WeakReference<FocusRouteView>? = null,
-    val initialSectionId: String? = null,
+    var initialSectionId: String? = null,
     val initialItemId: String? = null,
     var activeSectionId: String? = null,
     var activeItemId: String? = null,

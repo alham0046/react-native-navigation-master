@@ -13,6 +13,7 @@ import android.view.KeyEvent
 import android.view.FocusFinder
 import android.util.Log
 import java.lang.ref.WeakReference
+import com.facebook.react.bridge.ReadableMap
 
 // class FocusEngine(private val reactContext: ReactApplicationContext) {
 class FocusEngine private constructor() {
@@ -182,6 +183,7 @@ class FocusEngine private constructor() {
                 (route.initialItemId == null &&
                  (route.initialSectionId == null || route.initialSectionId == sectionId) &&
                  (section.initialItemId == itemId || section.initialItemId == null))
+            // Log.d("Section", "registerItemView: routeId=$routeId, sectionId=$sectionId, itemId=$itemId, isInitialMatch=$isInitialMatch, initialItemId=${route.initialItemId}, initialSectionId=${route.initialSectionId}")
     
             if (isInitialMatch) {
                 view.requestFocus()
@@ -194,6 +196,28 @@ class FocusEngine private constructor() {
         routeStack.find { it.routeId == routeId }
             ?.sections?.get(sectionId)
             ?.items?.remove(itemId)
+    }
+
+    fun updateActiveSection(routeId: String, sectionId: String) {
+        // val activeRoute = getCurrentRoute() ?: return
+        // activeRoute.activeSectionId = sectionId
+        // Log.d("Section", "updateActiveSection: routeId=$routeId, sectionId=$sectionId")
+        routeStack.find { it.routeId == routeId }?.initialSectionId = sectionId
+    // val route = routeStack.find { it.routeId == routeId } ?: return
+    //     route.initialSectionId = sectionId
+
+        // If items inside this section already mounted before the section attached, focus now
+        // if (route == getCurrentRoute() && route.activeItemId == null) {
+        //     val section = route.sections[sectionId] ?: return
+        //     val targetItemId = route.initialItemId
+        //         ?: section.initialItemId
+        //         ?: section.items.keys.firstOrNull()
+        //         ?: return
+
+        //     val targetView = section.items[targetItemId] ?: return
+        //     targetView.requestFocus()
+        //     onNativeItemFocused(routeId, sectionId, targetItemId, false)
+        // }
     }
     
     fun focusSection(routeId: String, targetSectionId: String) {
@@ -306,7 +330,7 @@ class FocusEngine private constructor() {
         val routeId = currentRoute.routeId ?: return true
         val sectionId = currentRoute.activeSectionId ?: return true
         val itemId = currentRoute.activeItemId ?: return true
-        Log.d("keypress", "dispatchKeyEvent4: routeId=$routeId, sectionId=$sectionId, itemId=$itemId")
+        // Log.d("keypress", "dispatchKeyEvent4: routeId=$routeId, sectionId=$sectionId, itemId=$itemId")
         emitItemPress(routeId, sectionId, itemId, isLongPress)
         return false
     }
@@ -372,7 +396,7 @@ class FocusEngine private constructor() {
             else -> null
         }
 
-        Log.d("keypress", "handleKeyEvent: keyCode=$keyCode, currentRoute=${getCurrentRoute()?.routeId}, nextFocusItem=$nextView")
+        // Log.d("keypress", "handleKeyEvent: keyCode=$keyCode, currentRoute=${getCurrentRoute()?.routeId}, nextFocusItem=$nextView")
         // Log.d(TAG, "handleKeyEvent: keyCode=$keyCode, currentRoute=${getCurrentRoute()?.routeId}, targetSectionId=$targetSectionId")
 
         val hasValidTarget = targetSectionId != null && currentRoute.sections.containsKey(targetSectionId)
@@ -387,7 +411,7 @@ class FocusEngine private constructor() {
 
         // if (targetSectionId != null && currentRoute.sections.containsKey(targetSectionId)) {
         if (hasValidTarget) {
-            Log.d(TAG, "handleKeyEvent: keyCode=$keyCode, currentRoute=${getCurrentRoute()?.routeId}, targetSectionId=$targetSectionId emiting section boundary exit")
+            // Log.d(TAG, "handleKeyEvent: keyCode=$keyCode, currentRoute=${getCurrentRoute()?.routeId}, targetSectionId=$targetSectionId emiting section boundary exit")
             
             focusSection(currentRoute.routeId, targetSectionId)
             // return true

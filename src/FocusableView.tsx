@@ -28,7 +28,7 @@ const NativeFocusItemView =
   requireNativeComponent<NativeFocusItemProps>('FocusItemView');
 
 // const ItemContext = createContext<ItemContextValue | null>(null);
-const ItemContext = createContext<string | null>(null);
+export const ItemContext = createContext<string | null>(null);
 
 export const useItemId = () => {
   const ctx = useContext(ItemContext);

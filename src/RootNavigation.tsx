@@ -14,7 +14,8 @@ export type Direction = 'UP' | 'DOWN' | 'LEFT' | 'RIGHT';
 
 export interface RootNavigationProps extends ViewProps {
   name: string; // Section ID (e.g., "left_drawer", "top_tabs", "content_movies")
-  initialFocus?: string; // Default itemId when entering this section for the first time
+  initialActive?: Boolean;
+  initialFocusItemId?: string; // Default itemId when entering this section for the first time
   leftElement?: string; // Section name to jump to when pressing LEFT at left edge
   rightElement?: string; // Section name to jump to when pressing RIGHT at right edge
   upElement?: string; // Section name to jump to when pressing UP at top edge
@@ -48,7 +49,8 @@ export const useSectionContext = () => {
 
 function RootNavigation({
   name,
-  initialFocus,
+  initialActive,
+  initialFocusItemId,
   leftElement,
   rightElement,
   upElement,
@@ -87,7 +89,8 @@ function RootNavigation({
   return (
     <NativeFocusSectionView
       name={name}
-      initialFocus={initialFocus}
+      initialActive={initialActive}
+      initialFocusItemId={initialFocusItemId}
       leftElement={leftElement}
       rightElement={rightElement}
       upElement={upElement}

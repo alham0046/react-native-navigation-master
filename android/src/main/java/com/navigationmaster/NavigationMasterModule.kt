@@ -53,12 +53,12 @@ class NavigationMasterModule(reactContext: ReactApplicationContext) :
     }
 
     override fun onHostPause() {
-        Log.d("backKey", "onHostPause")
+        // Log.d("backKey", "onHostPause")
         // Keep attached across brief pauses; detach on destroy
     }
 
     override fun onHostDestroy() {
-        Log.d("backKey", "onHostDestroy")
+        // Log.d("backKey", "onHostDestroy")
         focusEngine.reset()
         ActivityKeyInterceptor.lockSpatialNavigation = false
         // ActivityKeyInterceptor.getInstance().detach()

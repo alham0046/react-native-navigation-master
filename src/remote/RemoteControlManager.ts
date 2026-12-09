@@ -92,7 +92,7 @@ class RemoteControlManager {
     const mappedKey = mapKey(evt.key, action);
     if (!mappedKey) return;
 
-    console.log('mappedKey', mappedKey, action, evt);
+    // console.log('mappedKey', mappedKey, action, evt);
 
     // 1. Back button handling (works regardless of lockNavigation)
     if (mappedKey === 'Back' && action === KeyAction.DOWN) {

@@ -39,7 +39,7 @@ class ActivityKeyInterceptor private constructor() {
         val window: Window = activity.window ?: return
         val existingCallback = window.callback ?: return
 
-        Log.d("backKey", "handleOnBackPressed00: emitBackFromSystem()")
+        // Log.d("backKey", "handleOnBackPressed00: emitBackFromSystem()")
 
         // window.callback = object : WindowCallbackWrapper(existingCallback) {
         //     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
@@ -140,14 +140,14 @@ class ActivityKeyInterceptor private constructor() {
                 override fun handleOnBackPressed() {
                     val keyEngine = KeyEventEngine.getInstance()
 
-                    Log.d("backKey", "handleOnBackPressed51: emitBackFromSystem(), keyEngine.allowSystemBack=${keyEngine.allowSystemBack}")
+                    // Log.d("backKey", "handleOnBackPressed51: emitBackFromSystem(), keyEngine.allowSystemBack=${keyEngine.allowSystemBack}")
                     if (keyEngine.allowSystemBack) {
                         keyEngine.resetBackState()
                         
                         // Temporarily disable THIS callback so the dispatcher passes
                         // the back event down to Fragments or finishes the Activity
                         isEnabled = false
-                        Log.d("backKey", "handleOnBackPressed51: emitBackFromSystem()")
+                        // Log.d("backKey", "handleOnBackPressed51: emitBackFromSystem()")
                         activity.onBackPressedDispatcher.onBackPressed()
                         
                         // Only re-enable if the Activity wasn't destroyed/finished by the back press
@@ -155,7 +155,7 @@ class ActivityKeyInterceptor private constructor() {
                             isEnabled = true
                         }
                     } else {
-                        Log.d("backKey", "handleOnBackPressed: emitBackFromSystem()")
+                        // Log.d("backKey", "handleOnBackPressed: emitBackFromSystem()")
                         keyEngine.emitBackFromSystem()
                     }
                 }

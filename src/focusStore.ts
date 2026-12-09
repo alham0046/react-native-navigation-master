@@ -1,11 +1,12 @@
 ///focusStore.ts
 import { DeviceEventEmitter } from 'react-native';
-import { useCallback, useSyncExternalStore } from 'react';
+import { useCallback, useSyncExternalStore, useContext } from 'react';
 import { createSharedValue, hasReanimated } from './reanimatedBridge';
 import { useSectionContext } from './RootNavigation';
 import { NavigationMaster, type NextElement } from './NativeNavigationMaster';
 import { remoteControlManager } from './remote/RemoteControlManager';
-import { useItemId } from './FocusableView';
+import { ItemContext } from './FocusableView';
+// import { useItemId } from './FocusableView';
 export type FocusStateValue = 0 | 1 | 2;
 
 interface FocusChangeEvent {
@@ -116,6 +117,7 @@ class FocusStore {
     if (prevKey && prevKey !== nextKey) {
       this.itemCallbacks.get(prevKey)?.current.onBlur?.();
       const sv = this.sharedStates.get(prevKey);
+      this.itemListeners.get(prevKey)?.forEach((fn) => fn());
       if (sv) {
         const isSameSection = activeSectionId === previousSectionId;
         sv.value = isSameSection ? 0 : 2;
@@ -125,6 +127,7 @@ class FocusStore {
       const nextCallbacks = this.itemCallbacks.get(nextKey);
       if (nextCallbacks) {
         nextCallbacks.current.onFocus?.();
+        this.itemListeners.get(nextKey)?.forEach((fn) => fn());
         const sv = this.sharedStates.get(nextKey);
         if (sv) sv.value = 1;
         this.pendingInitialFocusKey = null;
@@ -182,6 +185,7 @@ class FocusStore {
     if (this.pendingInitialFocusKey === key) {
       this.pendingInitialFocusKey = null;
       ref.current.onFocus?.();
+      this.itemListeners.get(key)?.forEach((fn) => fn());
       const sv = this.sharedStates.get(key);
       if (sv) sv.value = 1;
       NavigationMaster.onNativeItemFocused(
@@ -285,10 +289,18 @@ export const focusStore = new FocusStore();
 /**
  * 1. Reactive React hook (for text/icon swaps or apps without Reanimated)
  */
-export function useIsItemFocused() {
+export function useIsItemFocused(itemId?: string) {
   const { routeId, sectionId } = useSectionContext();
-  const itemId = useItemId();
-  const key = `${routeId}:${sectionId}:${itemId}`;
+  const contextItemId = useContext(ItemContext);
+  const resolvedItemId = itemId ?? contextItemId;
+
+  if (!resolvedItemId) {
+    throw new Error(
+      'useIsItemFocused() must be called inside <FocusableItem> or receive an itemId.'
+    );
+  }
+
+  const key = `${routeId}:${sectionId}:${resolvedItemId}`;
 
   const subscribe = useCallback(
     (cb: () => void) => focusStore.subscribeItem(key, cb),
@@ -296,7 +308,7 @@ export function useIsItemFocused() {
   );
 
   return useSyncExternalStore(subscribe, () =>
-    focusStore.getItemState(routeId, sectionId, itemId)
+    focusStore.getItemState(routeId, sectionId, resolvedItemId)
   );
 }
 

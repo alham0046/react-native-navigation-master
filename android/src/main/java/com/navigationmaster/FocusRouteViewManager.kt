@@ -16,7 +16,7 @@ class FocusRouteViewManager : ViewGroupManager<FocusRouteView>() {
 
     @ReactProp(name = "initialSection")
     fun setInitialSection(view: FocusRouteView, sectionId: String?) {
-        Log.d("NavMaster", "setInitialSection: sectionId=$sectionId")
+        // Log.d("NavMaster", "setInitialSection: sectionId=$sectionId")
         view.initialSectionId = sectionId
     }
 

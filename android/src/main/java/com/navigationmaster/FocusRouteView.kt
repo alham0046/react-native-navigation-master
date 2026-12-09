@@ -41,7 +41,7 @@ class FocusRouteView(context: Context) : ReactViewGroup(context) {
     fun pushIfReady() {
         if (!isPushed && id != View.NO_ID) {
             isPushed = true
-            Log.d("routeDetail", "pushIfReady: routeId=$routeId, initialSectionId=$initialSectionId, initialItemId=$initialItemId, routeView=$this")
+            // Log.d("routeDetail", "pushIfReady: routeId=$routeId, initialSectionId=$initialSectionId, initialItemId=$initialItemId, routeView=$this")
             FocusEngine.getInstance().pushRoute(
                 routeId = routeId,
                 routeView = this,
