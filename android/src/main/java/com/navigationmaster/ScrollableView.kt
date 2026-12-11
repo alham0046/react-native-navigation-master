@@ -4,6 +4,7 @@ import android.graphics.Rect
 import android.view.View
 import android.widget.HorizontalScrollView
 import com.facebook.react.views.scroll.ReactScrollView
+import android.view.ViewGroup
 
 class ScrollableView(context: android.content.Context) :
     ReactScrollView(context) {
@@ -59,8 +60,13 @@ class ScrollableView(context: android.content.Context) :
 
             // Convert row coordinates into directChild coordinates.
             if (directChild !== row) {
-                directChild.offsetDescendantRectToMyCoords(row, rect)
+                (directChild as? ViewGroup)
+                    ?.offsetDescendantRectToMyCoords(row, rect)
+                    ?: return@post
             }
+            // if (directChild !== row) {
+            //     directChild.offsetDescendantRectToMyCoords(row, rect)
+            // }
 
             // Request scrolling for the complete row.
             requestChildRectangleOnScreen(
