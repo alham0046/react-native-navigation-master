@@ -11,7 +11,7 @@ class NavigationMasterPackage : ReactPackage {
     }
 
     override fun createViewManagers(reactContext: ReactApplicationContext): List<ViewManager<*, *>> {
-        return listOf(FocusRouteViewManager(), FocusItemViewManager(), FocusSectionViewManager(), ScrollableViewManager())
+        return listOf(FocusRouteViewManager(), FocusItemViewManager(), FocusSectionViewManager(), ScrollableViewManager(), FocusScrollViewManager())
     }
 }
 

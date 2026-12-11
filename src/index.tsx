@@ -15,6 +15,8 @@ export type {
 
 export { default as FocusableItem } from './FocusableView';
 export { default as ScrollableView } from './ScrollableView';
+export { default as FocusScrollView } from './FocusScrollView';
+
 export type { FocusableViewProps } from './FocusableView';
 
 export { useIsItemFocused, FocusManager } from './focusStore';
