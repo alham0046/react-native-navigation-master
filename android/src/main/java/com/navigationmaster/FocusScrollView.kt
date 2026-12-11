@@ -25,10 +25,17 @@ class FocusScrollView(context: Context) : ReactScrollView(context) {
     /** Optional bottom inset in px when the container is translated downward */
     var bottomInsetPx: Int = 0
 
-    override fun requestChildFocus(child: View, focused: View) {
+    override fun requestChildFocus(child: View, focused: View?) {
         super.requestChildFocus(child, focused)
-        scrollRowIntoView(focused)
+        if (focused != null) {
+            scrollRowIntoView(focused)
+        }
     }
+
+    // override fun requestChildFocus(child: View, focused: View) {
+    //     super.requestChildFocus(child, focused)
+    //     scrollRowIntoView(focused)
+    // }
 
     /**
      * Suppress Android's default partial-rect auto-scroll so it doesn't fight
