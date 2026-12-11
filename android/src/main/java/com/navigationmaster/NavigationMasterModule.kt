@@ -123,6 +123,14 @@ class NavigationMasterModule(reactContext: ReactApplicationContext) :
         }
     }
 
+    // dynamically focuses the item if any of the child takes the focus. Usefull with textinput onblur. dont do onblur. do this istead
+    @ReactMethod
+    fun restoreFocus() {
+        UiThreadUtil.runOnUiThread {
+            focusEngine.restoreActiveItemFocus()
+        }
+    }
+
     @ReactMethod
     fun suppressAction(actionMask: Int) = keyEngine.suppressAction(actionMask)
 

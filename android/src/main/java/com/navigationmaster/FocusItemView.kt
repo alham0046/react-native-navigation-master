@@ -4,6 +4,7 @@ import android.content.Context
 import android.view.KeyEvent
 import com.facebook.react.views.view.ReactViewGroup
 import android.util.Log
+import android.view.View
 
 class FocusItemView(context: Context) : ReactViewGroup(context) {
 
@@ -29,6 +30,11 @@ class FocusItemView(context: Context) : ReactViewGroup(context) {
                 val s = sectionId ?: return@setOnFocusChangeListener
                 val i = itemId ?: return@setOnFocusChangeListener
                 FocusEngine.getInstance().onNativeItemFocused(r, s, i)
+                post {
+                    if (isAttachedToWindow && isFocused) {
+                        requestScroll()
+                    }
+                }
             }
         }
 
@@ -51,6 +57,30 @@ class FocusItemView(context: Context) : ReactViewGroup(context) {
         //     }
         //     false
         // }
+    }
+
+    // Try this if direct requestFocus() do not work on FocusEngine's restoreActiveItemFocus
+    fun focusSelf() {
+        if (!isFocusable || !isShown) return
+        val prev = descendantFocusability
+        descendantFocusability = FOCUS_BLOCK_DESCENDANTS
+        requestFocus()
+        descendantFocusability = prev
+    }
+
+    private fun requestScroll() {
+
+        var current: View? = this
+
+        while (current != null) {
+
+            if (current is ScrollableView) {
+                current.scrollFocusedItemIntoView(this)
+                return
+            }
+
+            current = current.parent as? View
+        }
     }
 
     fun updateRegistration() {

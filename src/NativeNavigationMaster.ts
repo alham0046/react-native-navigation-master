@@ -48,6 +48,7 @@ export interface NavigationMasterSpec {
   suppressKeyAction(keyCode: number, actionMask: number): void;
   unsuppressKeyAction(keyCode: number, actionMask: number): void;
   unsuppressAction(actionMask: KeyAction): void;
+  restoreFocus(): void;
   clearAllSuppression(): void;
   lockNavigation(): void;
   unlockNavigation(): void;

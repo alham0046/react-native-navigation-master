@@ -354,6 +354,10 @@ export const FocusManager = {
   setNextSection: (nextElement: NextElement) => {
     NavigationMaster.setNextSection(nextElement);
   },
+  restoreFocus: () => {
+    //// dynamically focuses the item if any of its child takes the focus. Usefull with textinput onblur. dont do onblur. do this istead
+    NavigationMaster.restoreFocus();
+  },
   addEventListener: (
     key: string,
     event: 'focus' | 'blur',

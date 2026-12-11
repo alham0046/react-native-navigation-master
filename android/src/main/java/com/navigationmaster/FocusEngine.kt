@@ -198,6 +198,15 @@ class FocusEngine private constructor() {
             ?.items?.remove(itemId)
     }
 
+    fun restoreActiveItemFocus() {
+        val route = getCurrentRoute() ?: return
+        val sectionId = route.activeSectionId ?: return
+        val itemId = route.activeItemId ?: return
+        val itemView = route.sections[sectionId]?.items?.get(itemId) ?: return
+        itemView.requestFocus()
+        // itemView.focusSelf()
+    }
+
     fun updateActiveSection(routeId: String, sectionId: String) {
         // val activeRoute = getCurrentRoute() ?: return
         // activeRoute.activeSectionId = sectionId
